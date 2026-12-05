@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You're Invited | LiveActive Patient Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a1f14;
+      --panel: #11301f;
+      --line: #2b5a3e;
+      --gold: #8fd16b;
+      --gold-l: #d6f2bd;
+      --text: #f1f8ec;
+      --muted: #a6c4af;
+      --ink: #0a1f14;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      background-image: radial-gradient(900px 420px at 50% -80px, rgba(143, 209, 107, .16), transparent 70%), radial-gradient(600px 400px at 100% 30%, rgba(28, 130, 78, .18), transparent 70%)
+    }
+
+    h1,
+    h2,
+    .serif {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500
+    }
+
+    .hero {
+      text-align: center;
+      padding: 64px 22px 36px;
+      max-width: 620px;
+      margin: 0 auto
+    }
+
+    .brand {
+      font-family: "Noto Serif Devanagari", FreeSerif, serif;
+      font-size: clamp(48px, 13vw, 68px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--gold)
+    }
+
+    .rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px 0 8px;
+      color: var(--gold)
+    }
+
+    .rule::before,
+    .rule::after {
+      content: "";
+      height: 1px;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, var(--gold))
+    }
+
+    .rule::after {
+      transform: scaleX(-1)
+    }
+
+    .rule i {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg)
+    }
+
+    .kicker {
+      font-size: 13px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0
+    }
+
+    h1 {
+      font-size: clamp(40px, 10vw, 64px);
+      line-height: 1.08;
+      margin: 12px 0 14px;
+      font-style: italic;
+      color: var(--gold-l)
+    }
+
+    .sub {
+      max-width: 500px;
+      margin: 0 auto;
+      font-size: 16px;
+      color: var(--muted)
+    }
+
+    .sub p {
+      margin: 0 0 12px;
+      text-wrap: balance
+    }
+
+    .sub strong {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .sub p.live {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 24px;
+      color: var(--gold-l);
+      margin-top: 18px
+    }
+
+    .sub p.live strong {
+      color: var(--gold-l);
+      font-weight: 500
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto 30px;
+      padding: 0 16px
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 22px
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 18px
+    }
+
+    .d small {
+      display: block;
+      color: var(--gold);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      margin-bottom: 3px
+    }
+
+    .d b {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500;
+      font-size: 19px
+    }
+
+    .d.full {
+      grid-column: 1/-1;
+      border-top: 1px solid var(--line);
+      padding-top: 18px
+    }
+
+    .d.full b {
+      font-size: 18px
+    }
+
+    h2 {
+      font-size: 27px;
+      margin: 0 0 4px
+    }
+
+    .hint {
+      color: var(--muted);
+      margin: 0 0 4px;
+      font-size: 14px
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--gold);
+      font-weight: 500;
+      margin: 22px 0 8px
+    }
+
+    input[type=text],
+    input[type=tel],
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      background: #0a1f14;
+      color: var(--text)
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6f9480
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(143, 209, 107, .18)
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .choice {
+      margin: 0;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: inherit;
+      color: inherit
+    }
+
+    .choice input {
+      position: absolute;
+      opacity: 0
+    }
+
+    .choice span {
+      display: block;
+      text-align: center;
+      padding: 13px 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 15px;
+      cursor: pointer;
+      background: #0a1f14;
+      color: var(--text);
+      transition: border-color .15s, background .15s, color .15s
+    }
+
+    .choice span:hover {
+      border-color: var(--gold)
+    }
+
+    .choice input:checked+span {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold)
+    }
+
+    .choice input:focus-visible+span {
+      outline: 2px solid var(--gold-l);
+      outline-offset: 3px
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 18px
+    }
+
+    .stepper button {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      font-size: 22px;
+      cursor: pointer
+    }
+
+    .stepper button:hover {
+      background: rgba(143, 209, 107, .12)
+    }
+
+    .stepper output {
+      min-width: 30px;
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-size: 28px
+    }
+
+    .cta {
+      display: block;
+      text-align: center;
+      margin-top: 28px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: .04em;
+      text-decoration: none;
+      border: 0;
+      width: 100%;
+      cursor: pointer;
+      transition: background .15s, transform .1s
+    }
+
+    .cta:hover {
+      background: var(--gold-l)
+    }
+
+    .cta:active {
+      transform: scale(.99)
+    }
+
+    button.cta {
+      font-family: inherit
+    }
+
+    .cta:disabled {
+      background: #1d4430;
+      color: #7fa38c;
+      cursor: wait
+    }
+
+    .hidden {
+      display: none
+    }
+
+    .done {
+      text-align: center;
+      padding: 10px 0
+    }
+
+    .done p {
+      color: var(--muted);
+      margin: 8px 0 0
+    }
+
+    .note.err {
+      color: #ffb4a8
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin: 8px 0 0;
+      min-height: 1em
+    }
+
+    .foot {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 0 16px 48px
+    }
+
+    #drinkRow.off {
+      display: none
+    }
+
+    @media (max-width:420px) {
+      .details {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="brand" id="clinicName"></div>
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <h1 id="title"></h1>
+    <div class="sub" id="tagline"></div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="details" id="details"></div>
+    </section>
+
+    <section class="card">
+      <h2>Kindly reply</h2>
+      <p class="hint" id="hint">It takes under a minute. Your reply goes straight to the clinic.</p>
+
+      <form id="rsvpForm" novalidate>
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required
+          placeholder="e.g. Priya Sharma">
+
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="In case plans change">
+
+        <label>Will you attend?</label>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="att" value="Yes" checked><span>Yes, I'll be
+              there</span></label>
+          <label class="choice"><input type="radio" name="att" value="No"><span>Sorry, I can't make it</span></label>
+        </div>
+
+        <div id="drinkRow">
+          <label>Drinks preference</label>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="drink" value="Alcoholic drinks" checked><span>Alcoholic
+                drinks</span></label>
+            <label class="choice"><input type="radio" name="drink" value="Non-alcoholic drinks"><span>Non-alcoholic
+                drinks</span></label>
+          </div>
+        </div>
+
+        <label for="msg">Message for the team (Any special requests/food allergies)</label>
+        <textarea id="msg" name="msg" rows="2" maxlength="500" placeholder="Anything you'd like us to know"></textarea>
+
+        <!-- honeypot: real people never see or fill this -->
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+          style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+        <button type="submit" id="send" class="cta">Submit RSVP</button>
+        <p class="note" id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="done" class="done hidden" tabindex="-1">
+        <h2 id="doneTitle"></h2>
+        <p id="doneText"></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="foot" id="foot"></div>
+
+  <script>
+    /* ====== EDIT THESE DETAILS ====== */
+    const PARTY = {
+      clinic: "LiveActive Physiotherapy & Sports Injury Clinic",
+      title: "You're Invited",
+      date: "Sunday, 20 December 2026",
+      time: "8:00 pm onwards",
+      venue: "Dadar SOCIAL",
+      address: "Kohinoor Square, Dadar (W), Mumbai",
+      note: "",
+      contact: "+91 75060 40780"
+    };
+    /* ================================= */
+
+    const $ = id => document.getElementById(id);
+    $("clinicName").textContent = "लिव्हॲक्टिव्ह";
+    $("clinicName").setAttribute("lang", "mr");
+    $("title").textContent = PARTY.title;
+    [
+      ["We completed ", ["15 years of LiveActive"], " in April 2026."],
+      ["We started this journey with a strong belief that Movement and Active Lifestyle is the most effective path towards Health & Happiness."],
+      ["This small mission has now turned into a success story of ", ["15000+ satisfied clients..!"]],
+      ["We would like to celebrate this milestone with you and thank you for your constant support and confidence in us and our team."],
+      [["Live Strong ... Live Active..!"], "", "live"]
+    ].forEach(parts => {
+      const p = document.createElement("p");
+      if (parts[2] === "live") p.className = "live";
+      parts.slice(0, 2).forEach(x => {
+        if (Array.isArray(x)) { const b = document.createElement("strong"); b.textContent = x[0]; p.append(b); }
+        else if (x) p.append(x);
+      });
+      $("tagline").appendChild(p);
+    });
+
+    const det = $("details");
+    function addDetail(label, value, full) {
+      const d = document.createElement("div"); d.className = "d" + (full ? " full" : "");
+      const s = document.createElement("small"); s.textContent = label;
+      const b = document.createElement("b"); b.textContent = value;
+      d.append(s, b); det.appendChild(d);
+    }
+    addDetail("Date", PARTY.date || "To be announced");
+    addDetail("Time", PARTY.time || "To be announced");
+    addDetail("Venue", (PARTY.venue || "LiveActive clinic") + (PARTY.address ? ", " + PARTY.address : ""), true);
+    if (PARTY.note) addDetail("Good to know", PARTY.note, true);
+    $("foot").textContent = "Questions? Message or call us on " + PARTY.contact + ". We look forward to seeing you.";
+
+    const att = () => document.querySelector('input[name=att]:checked').value;
+    const form = $("rsvpForm"), statusEl = $("status"), sendBtn = $("send");
+
+    function refresh() { $("drinkRow").classList.toggle("off", att() === "No"); }
+    document.querySelectorAll('input[name=att]').forEach(r => r.addEventListener("change", refresh));
+    refresh();
+
+    function say(msg, isErr) { statusEl.textContent = msg; statusEl.classList.toggle("err", !!isErr); }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("name").value.trim();
+      if (name.length < 2) { say("Please enter your name.", true); $("name").focus(); return; }
+
+      const attending = att();
+      const payload = {
+        name,
+        phone: $("phone").value.trim(),
+        attending,
+        drinks: attending === "Yes" ? document.querySelector('input[name=drink]:checked').value : "",
+        message: $("msg").value.trim(),
+        website: $("website").value
+      };
+
+      sendBtn.disabled = true; sendBtn.textContent = "Sending...";
+      say("");
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 20000);
+        const r = await fetch("/api/rsvp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
+        });
+        clearTimeout(t);
+        const j = await r.json().catch(() => null);
+        if (!r.ok || !j || j.ok !== true) throw new Error((j && j.error) || "Request failed");
+
+        form.classList.add("hidden");
+        $("hint").classList.add("hidden");
+        const first = name.split(" ")[0];
+        $("doneTitle").textContent = attending === "Yes" ? "Thank you, " + first + "!" : "We'll miss you, " + first + ".";
+        $("doneText").textContent = attending === "Yes"
+          ? "Your RSVP is confirmed for " + PARTY.date + ", " + PARTY.time + " at " + PARTY.venue + ". See you there!"
+          : "Thank you for letting us know. We hope to celebrate with you soon.";
+        $("done").classList.remove("hidden");
+        $("done").focus();
+      } catch (err) {
+        sendBtn.disabled = false; sendBtn.textContent = "Submit RSVP";
+        say("Sorry, we couldn't send your RSVP. Please try again, or message us on " + PARTY.contact + ".", true);
+      }
+    });
+  </script>
+</body>
+
+</html>
