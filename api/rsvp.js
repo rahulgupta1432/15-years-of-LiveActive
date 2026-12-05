@@ -41,6 +41,10 @@ module.exports = async (req, res) => {
   const attending = body.attending === "Yes" ? "Yes" : body.attending === "No" ? "No" : null;
 
   if (name.length < 2) return res.status(400).json({ ok: false, error: "Please enter your name" });
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 15) {
+    return res.status(400).json({ ok: false, error: "Please enter a valid phone number" });
+  }
   if (!attending) return res.status(400).json({ ok: false, error: "Please choose if you can attend" });
 
   let drinks = "";
@@ -66,16 +70,11 @@ module.exports = async (req, res) => {
     if (!r.ok || !j || j.ok !== true) {
       // Log status only, never the guest's details.
       console.error("Sheet webhook failed", r.status, j && j.error);
-      // TEMPORARY debug hint (no personal data): remove "detail" once everything works.
-      const detail = "google status " + r.status + ", " + (j && j.error ? j.error : "reply was not JSON (check deployment access = Anyone and the /exec URL)");
-      return res.status(502).json({ ok: false, error: "Could not save your RSVP", detail });
+      return res.status(502).json({ ok: false, error: "Could not save your RSVP" });
     }
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, updated: j.updated === true });
   } catch (e) {
     console.error("Sheet webhook error", e && e.name);
-    const detail = "request failed: " + (e && e.name) + (e && e.cause && e.cause.code ? " " + e.cause.code : "");
-    return res.status(502).json({ ok: false, error: "Could not save your RSVP", detail });
+    return res.status(502).json({ ok: false, error: "Could not save your RSVP" });
   }
 };
-
-

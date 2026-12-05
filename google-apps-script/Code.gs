@@ -53,27 +53,52 @@ function doPost(e) {
     var secret = PropertiesService.getScriptProperties().getProperty('SECRET');
     if (!secret || data.secret !== secret) return reply({ ok: false, error: 'unauthorized' });
 
+    // One submission is written at a time; anyone else waits their turn (up to 20 seconds).
+    var updated = false;
     var lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
       var sh = SpreadsheetApp.getActive().getSheetByName(RSVP_SHEET);
       if (!sh) return reply({ ok: false, error: 'run setup() first' });
       var stamp = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd MMM yyyy, HH:mm');
-      sh.appendRow([
+      var row = [
         stamp,
         String(data.name || ''),
         String(data.phone || ''),
         String(data.attending || ''),
         String(data.drinks || ''),
         String(data.message || '')
-      ]);
+      ];
+
+      // Same phone number already RSVP'd? Update that row instead of adding a duplicate.
+      var key = phoneKey(data.phone);
+      var found = 0;
+      var last = sh.getLastRow();
+      if (key && last >= 2) {
+        var phones = sh.getRange(2, 3, last - 1, 1).getValues();
+        for (var i = 0; i < phones.length; i++) {
+          if (phoneKey(phones[i][0]) === key) { found = i + 2; break; }
+        }
+      }
+      if (found) {
+        sh.getRange(found, 1, 1, row.length).setValues([row]);
+      } else {
+        sh.appendRow(row);
+      }
+      updated = !!found;
     } finally {
       lock.releaseLock();
     }
-    return reply({ ok: true });
+    return reply({ ok: true, updated: updated });
   } catch (err) {
     return reply({ ok: false, error: String(err) });
   }
+}
+
+/** Last 10 digits of a phone number, so "+91 99677 29871" and "9967729871" match. */
+function phoneKey(v) {
+  var d = String(v || '').replace(/\D/g, '');
+  return d.length > 10 ? d.slice(-10) : d;
 }
 
 function reply(obj) {
