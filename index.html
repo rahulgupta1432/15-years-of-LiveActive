@@ -395,7 +395,7 @@
 
     <section class="card">
       <h2>Kindly reply</h2>
-      <p class="hint" id="hint">It takes under a minute & will be helpful for better management.</p>
+      <p class="hint" id="hint">It takes under a minute &amp; will be helpful for better management.</p>
 
       <form id="rsvpForm" novalidate>
         <label for="name">Your name</label>
@@ -448,10 +448,11 @@
       clinic: "LiveActive Physiotherapy & Sports Injury Clinic",
       title: "You're Invited",
       date: "Sunday, 20 December 2026",
-      time: "8:00 pm onwards",
+      time: "07:45 pm onwards",
       venue: "Dadar SOCIAL",
       address: "Kohinoor Square, Dadar (W), Mumbai",
       note: "",
+      dress: "Evening Cocktail - keep it comfortable and chic",
       contact: "+91 75060 40780"
     };
     /* ================================= */
@@ -486,6 +487,7 @@
     addDetail("Date", PARTY.date || "To be announced");
     addDetail("Time", PARTY.time || "To be announced");
     addDetail("Venue", (PARTY.venue || "LiveActive clinic") + (PARTY.address ? ", " + PARTY.address : ""), true);
+    if (PARTY.dress) addDetail("Dress Code", PARTY.dress, true);
     if (PARTY.note) addDetail("Good to know", PARTY.note, true);
     $("foot").textContent = "Questions? Message or call us on " + PARTY.contact + ". We look forward to seeing you.";
 
@@ -544,6 +546,5 @@
     });
   </script>
 </body>
-
 
 </html>
