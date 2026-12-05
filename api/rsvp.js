@@ -66,11 +66,14 @@ module.exports = async (req, res) => {
     if (!r.ok || !j || j.ok !== true) {
       // Log status only, never the guest's details.
       console.error("Sheet webhook failed", r.status, j && j.error);
-      return res.status(502).json({ ok: false, error: "Could not save your RSVP" });
+      // TEMPORARY debug hint (no personal data): remove "detail" once everything works.
+      const detail = "google status " + r.status + ", " + (j && j.error ? j.error : "reply was not JSON (check deployment access = Anyone and the /exec URL)");
+      return res.status(502).json({ ok: false, error: "Could not save your RSVP", detail });
     }
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error("Sheet webhook error", e && e.name);
-    return res.status(502).json({ ok: false, error: "Could not save your RSVP" });
+    const detail = "request failed: " + (e && e.name) + (e && e.cause && e.cause.code ? " " + e.cause.code : "");
+    return res.status(502).json({ ok: false, error: "Could not save your RSVP", detail });
   }
 };
